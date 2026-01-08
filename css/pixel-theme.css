@@ -1,0 +1,270 @@
+:root {
+    --pixel-red: #E52521;
+    --pixel-blue: #049CD8;
+    --pixel-yellow: #FBD000;
+    --pixel-green: #43B047;
+    --pixel-brown: #8B4513;
+    --block-color: #D2691E;
+    --coin-gold: #FFD700;
+    --bg-sky: #5C94FC;
+    --bg-night: #1a1a2e;
+    --text-light: #ffffff;
+    --text-night: #2c3e50;
+}
+
+.clouds {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.cloud {
+    position: absolute;
+    background: white;
+    border-radius: 100px;
+    opacity: 0.85;
+    animation: float 60s infinite linear;
+}
+
+.cloud::before, .cloud::after {
+    content: '';
+    position: absolute;
+    background: white;
+    border-radius: 100px;
+}
+
+.cloud1 { 
+    width: 100px; 
+    height: 40px; 
+    top: 15%; 
+    left: -100px; 
+    animation-duration: 50s; 
+}
+
+.cloud1::before { 
+    width: 50px; 
+    height: 50px; 
+    top: -25px; 
+    left: 10px; 
+}
+
+.cloud1::after { 
+    width: 60px; 
+    height: 40px; 
+    top: -15px; 
+    right: 10px; 
+}
+
+.cloud2 { 
+    width: 120px; 
+    height: 50px; 
+    top: 35%; 
+    left: -120px; 
+    animation-duration: 70s; 
+    animation-delay: 10s; 
+}
+
+.cloud2::before { 
+    width: 60px; 
+    height: 60px; 
+    top: -30px; 
+    left: 15px; 
+}
+
+.cloud2::after { 
+    width: 70px; 
+    height: 50px; 
+    top: -20px; 
+    right: 15px; 
+}
+
+.cloud3 { 
+    width: 90px; 
+    height: 35px; 
+    top: 55%; 
+    left: -90px; 
+    animation-duration: 60s; 
+    animation-delay: 20s; 
+}
+
+.cloud3::before { 
+    width: 45px; 
+    height: 45px; 
+    top: -20px; 
+    left: 12px; 
+}
+
+.cloud3::after { 
+    width: 55px; 
+    height: 35px; 
+    top: -12px; 
+    right: 12px; 
+}
+
+.cloud4 { 
+    width: 110px;
+    height: 40px;
+    top: 60%;
+    left: -110px;
+    animation-duration: 75s;
+    animation-delay: 10s;
+}
+
+.cloud4::before { 
+    width: 50px;
+    height: 50px; 
+    top: -25px; 
+    left: 15px; 
+    border-radius: 50%; 
+}
+
+.cloud4::after { 
+    width: 60px; 
+    height: 40px; 
+    top: -15px; 
+    right: 15px; 
+    border-radius: 50%; 
+}
+
+.cloud5 { 
+    width: 100px;
+    height: 35px;
+    top: 75%;
+    left: -100px;
+    animation-duration: 80s;
+    animation-delay: 0s;
+}
+.cloud5::before { 
+    width: 40px;
+    height: 40px; 
+    top: -20px; 
+    left: 10px; 
+    border-radius: 50%; 
+}
+.cloud5::after { 
+    width: 50px; 
+    height: 35px; 
+    top: -15px; 
+    right: 10px; 
+    border-radius: 50%; 
+}
+
+.cloud6 { 
+    width: 100px; 
+    height: 35px; 
+    top: 75%; 
+    left: -100px; 
+    animation-duration: 80s; 
+    animation-delay: 0s; 
+}
+.cloud6::before { 
+    width: 40px; 
+    height: 40px; 
+    top: -20px; 
+    left: 10px; 
+    border-radius: 50%; 
+}
+.cloud6::after { 
+    width: 50px; 
+    height: 35px; 
+    top: -15px; 
+    right: 10px; 
+    border-radius: 50%; 
+}
+
+.pixel-button {
+    font-family: 'Press Start 2P', cursive;
+    font-size: clamp(0.6rem, 1.5vw, 0.8rem);
+    padding: 1rem 1.5rem;
+    border: 4px solid #000;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.1s;
+    box-shadow: 0 6px 0 #000;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.pixel-button:hover {
+    transform: translateY(2px);
+    box-shadow: 0 4px 0 #000;
+}
+
+.pixel-button:active {
+    transform: translateY(4px);
+    box-shadow: 0 2px 0 #000;
+}
+
+.btn-primary {
+    background: var(--pixel-yellow);
+    color: var(--text-night);
+}
+
+.btn-secondary {
+    background: var(--block-color);
+    color: white;
+}
+
+.btn-success {
+    background: var(--pixel-green);
+    color: white;
+}
+
+.pixel-jump {
+    font-size: 4rem;
+    animation: jump 0.6s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes jump {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(360deg); }
+}
+
+@keyframes float {
+    to { transform: translateX(calc(100vw + 200px)); }
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes starPulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3) rotate(180deg); }
+}
+
+@keyframes slideInToast {
+    to { transform: translateX(0); }
+}
+
+@keyframes slideOutToast {
+    to { transform: translateX(400px); }
+}
+
+@keyframes loading {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+}
+
+.skeleton {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: loading 1.5s infinite;
+}
